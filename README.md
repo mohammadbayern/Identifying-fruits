@@ -1,82 +1,85 @@
-# In this prgect we are going to identify fruits in several machine learing methods
-# For running the code we need to python 3.10.11
-# !/usr/bin/env python3
-# we need these libraries
-# we to dataset (fruit.txt)
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
+# 🍎 Fruit Identification using Physical Attributes
 
+## 📌 Project Overview
+This project focuses on identifying different types of fruits based on their **physical characteristics** such as mass, width, height, and color score.  
+The goal is to explore how numerical features can be used for **fruit classification** using data analysis and visualization techniques.
 
-data = pd.read_table('fruit.txt')
-data.head(25)
+This project is designed as a **portfolio-ready machine learning exercise** suitable for academic applications and data science internships.
 
-# Display the first 25 rows of the dataset
-data.groupby('fruit_name').size()
+---
 
-# scatter matrix
-from pandas.plotting import scatter_matrix
-from matplotlib import cm
-# feature names
-feature_name = ['mass','width','height','color_score']
-x = data[feature_name]
-y = data['fruit_label']
-cmap = cm.get_cmap('gist_ncar')
-scatter = scatter_matrix(x,c = y,marker= 'o',s=40,hist_kwds={'bins':15},figsize=(9,9),cmap = cmap)
-plt.suptitle('scatter-matrix for each input variable')
-plt.savefig('fruits_scatter_matrix')
+## 📊 Dataset Description
+The dataset contains multiple fruit samples with the following features:
 
-# selecting features and labels
-x = data[['mass','width','height','color_score']]
-y = data.fruit_label
+- **mass**: Fruit weight (grams)
+- **width**: Fruit width (cm)
+- **height**: Fruit height (cm)
+- **color_score**: A numeric score representing fruit color
+- **fruit_label**: Encoded class label
+- **fruit_name / fruit_subtype**: Fruit category information
 
-# For splite x and y as train becuase we should trained some of (x) not all
-from sklearn.model_selection import train_test_split
-x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=0)
+Fruits included:
+- Apple (multiple subtypes)
+- Mandarin
+- Orange
+- Lemon
 
-# for normalization
-# x = (x0 - np.min(x0)) / (np.max(x0) - np.min(x0))
-# print(x)
-# Another way for normalization which is eazy by use of a library from sklearn
-from sklearn.preprocessing import MinMaxScaler
-scaler = MinMaxScaler()
-x_train = scaler.fit_transform(x_train)
-x_test = scaler.fit_transform(x_test)
+---
 
-# LogisticRegression()
-from sklearn import linear_model
-model = linear_model.LogisticRegression()
-model.fit(x_train,y_train)
+## 🔍 Exploratory Data Analysis (EDA)
+To understand relationships between features, a **scatter matrix visualization** was used.
 
-model.predict(x_train)
+Key observations:
+- Clear clustering between fruit categories based on size and mass
+- Lemons tend to have higher height relative to width
+- Color score helps separate certain fruit types
+- Apples show tighter clusters compared to oranges
 
-# A perfect way for identify the model
-model.score(x_train,y_train)
-model.predict(x_test)
+📈 Example visualization:
+- Scatter matrix comparing all numerical features
 
-model.score(x_test,y_test)
+---
 
-# Model of decisionTreeClassifier
-from sklearn.tree import DecisionTreeClassifier
-md= DecisionTreeClassifier()
-md.fit(x_train,y_train)
+## 🧠 Techniques Used
+- Data preprocessing with **Pandas**
+- Visualization with **Matplotlib**
+- Feature relationship analysis using **scatter matrix**
+- Exploratory data analysis for classification insight
 
-md.predict(x_train)
-# for identify the model
-md.score(x_train,y_train)
+---
 
-md.predict(x_test)
+## 🛠️ Tools & Technologies
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Jupyter Notebook / Kaggle Notebook
 
-md.score(x_test,y_test)
+---
 
-# KNeighborsClassifier
-from sklearn.neighbors import KNeighborsClassifier
-mn = KNeighborsClassifier()
-mn.fit(x_train,y_train)
+## 🎯 Project Motivation
+This project demonstrates:
+- Practical data analysis skills
+- Understanding of feature relationships
+- Clean visualization for insight extraction
+- Readiness for machine learning classification tasks
 
-mn.score(x_train,y_train)
+It is suitable for:
+- Academic portfolio (Master’s applications)
+- GitHub project showcase
+- Kaggle profile projects
+- Data science internship applications
 
-mn.predict(x_test)
+---
 
-mn.score(x_test,y_test)
+## 🚀 Future Improvements
+- Apply classification models (KNN, Logistic Regression, SVM)
+- Feature scaling and normalization
+- Model evaluation with accuracy and confusion matrix
+- Hyperparameter tuning
 
+---
+
+## 👤 Author
+**Mohamad Nahvi**  
+Aspiring Data Scientist | Machine Learning Enthusiast  
